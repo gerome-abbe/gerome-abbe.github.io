@@ -1,0 +1,325 @@
+/* =============================================================
+   APPARENCE DU SITE
+   Chaque section est commentee. Pour changer une couleur, il
+   suffit de modifier sa valeur dans le bloc ci-dessous : elle
+   se met a jour partout sur la page.
+   ============================================================= */
+
+
+/* -------------------------------------------------------------
+   1. COULEURS ET MESURES DE BASE
+   ------------------------------------------------------------- */
+
+:root {
+  --fond:       #F8F9F8;  /* fond de page, blanc legerement froid */
+  --encre:      #1A1D21;  /* texte courant, gris tres fonce       */
+  --secondaire: #5C6672;  /* textes secondaires, gris moyen       */
+  --accent:     #26425E;  /* bleu ardoise : liens et titres       */
+  --filet:      #DCE0DE;  /* traits de separation                 */
+  --surface:    #FFFFFF;  /* fond des etiquettes                  */
+
+  --largeur:    41rem;    /* largeur maximale du texte            */
+}
+
+
+/* -------------------------------------------------------------
+   2. REGLAGES GENERAUX
+   Les titres sont en serif, le texte courant en sans serif.
+   ------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+
+body {
+  margin: 0;
+  padding: 0 1.5rem 4rem;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--accent);
+}
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover { text-decoration: none; }
+
+/* Contour visible au clavier, pour la navigation sans souris. */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+
+/* -------------------------------------------------------------
+   3. EN-TETE
+   Sur ecran large : texte a gauche, photo a droite.
+   Sur telephone : photo au-dessus du texte.
+   ------------------------------------------------------------- */
+
+.entete {
+  display: flex;
+  flex-direction: column-reverse;   /* telephone : photo en haut */
+  gap: 2rem;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 3.5rem 0 2.5rem;
+}
+
+@media (min-width: 46rem) {
+  .entete {
+    flex-direction: row;            /* ecran large : cote a cote */
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+  .entete-texte { flex: 1; }
+  .entete-photo { flex: 0 0 190px; }
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* Ligne du metier, sous le nom.
+   Pour la remettre en gris et sans gras, supprimer les deux
+   dernieres lignes de ce bloc. */
+.metier {
+  margin: 0.6rem 0 0.3rem;
+  font-size: 1.1rem;
+  color: var(--encre);
+  font-weight: 600;
+}
+
+/* Ligne des specialites, sous le metier. */
+.specialites {
+  margin: 0 0 1.6rem;
+  font-size: 0.95rem;
+  color: var(--secondaire);
+}
+
+.accroche { max-width: 34rem; }
+
+.liens-contact { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+
+.lien-contact { font-size: 0.95rem; }
+
+/* Photo de l'en-tete.
+   Pour la retirer : .entete-photo { display: none; }
+   object-position deplace le cadrage : premier nombre a
+   l'horizontale, second a la verticale. */
+.entete-photo img {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  object-position: 62% 32%;
+  border-radius: 4px;
+  display: block;
+  filter: saturate(0.92);
+}
+
+
+/* -------------------------------------------------------------
+   4. SOMMAIRE DES PROJETS
+   Barre de raccourcis qui reste visible pendant le defilement.
+   Pour la supprimer, ecrire : .sommaire { display: none; }
+   ------------------------------------------------------------- */
+
+.sommaire {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0.85rem 0;
+  background: var(--fond);
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+  font-size: 0.9rem;
+}
+
+
+/* -------------------------------------------------------------
+   5. SECTIONS
+   ------------------------------------------------------------- */
+
+main { max-width: var(--largeur); margin: 0 auto; }
+
+.bloc { padding-top: 3.5rem; }
+
+.bloc > h2 {
+  margin: 0 0 1.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--secondaire);
+  letter-spacing: 0.02em;
+}
+
+
+/* -------------------------------------------------------------
+   6. COMPETENCES
+   Une colonne sur telephone, deux sur ecran large.
+   ------------------------------------------------------------- */
+
+.grille-competences {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 40rem) {
+  .grille-competences { grid-template-columns: 1fr 1fr; }
+}
+
+.colonne-competence h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.colonne-competence ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.97rem;
+}
+
+.colonne-competence li { margin-bottom: 0.25rem; }
+
+
+/* -------------------------------------------------------------
+   7. PROJETS
+   Chaque projet occupe sa propre bande, separee par un trait.
+   ------------------------------------------------------------- */
+
+.projet {
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--filet);
+  scroll-margin-top: 4rem;   /* evite que le sommaire cache le titre */
+}
+
+.projet:first-child { border-top: none; padding-top: 0; }
+
+.titre-projet {
+  margin: 0 0 0.35rem;
+  font-size: 1.6rem;
+}
+
+.cadre {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  color: var(--secondaire);
+}
+
+.resume p {
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.resume p:last-child { margin-bottom: 0; }
+
+.partie { margin-top: 1.5rem; }
+
+.partie h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  color: var(--encre);
+}
+
+.partie p { margin: 0; }
+
+
+/* Etiquettes de technologies */
+
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.75rem 0 0;
+}
+
+.etiquette {
+  padding: 0.2rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--filet);
+  border-radius: 3px;
+  font-size: 0.82rem;
+  color: var(--secondaire);
+}
+
+
+/* Mentions de niveau, de groupe et de diffusion */
+
+.mentions {
+  margin: 1.75rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--filet);
+  font-size: 0.93rem;
+  color: var(--secondaire);
+}
+
+.mentions dt {
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.mentions dd {
+  margin: 0 0 0.75rem;
+}
+
+.mentions dd:last-child { margin-bottom: 0; }
+
+
+/* Liens du projet */
+
+.liens-projet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+}
+
+
+/* -------------------------------------------------------------
+   8. PIED DE PAGE
+   ------------------------------------------------------------- */
+
+.pied {
+  max-width: var(--largeur);
+  margin: 4rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--filet);
+  font-size: 0.88rem;
+  color: var(--secondaire);
+}
+
+
+/* -------------------------------------------------------------
+   9. IMPRESSION
+   Rend le site lisible imprime ou enregistre en PDF.
+   ------------------------------------------------------------- */
+
+@media print {
+  .sommaire { display: none; }
+  body { background: #FFF; font-size: 10.5pt; }
+  .projet { break-inside: avoid; }
+}

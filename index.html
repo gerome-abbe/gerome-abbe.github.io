@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokou Xolagna Gérome Abbe, recherche opérationnelle et optimisation</title>
+<meta name="description" content="Portfolio technique en recherche opérationnelle et optimisation combinatoire appliquée aux flux logistiques internes.">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- En-tete : rempli par le script a partir de projets.js -->
+<header class="entete">
+
+  <div class="entete-texte">
+    <h1 id="nom"></h1>
+    <p class="metier" id="metier"></p>
+    <p class="specialites" id="specialites"></p>
+    <div class="accroche" id="accroche"></div>
+    <nav class="liens-contact" id="liens-contact" aria-label="Liens de contact"></nav>
+  </div>
+
+  <div class="entete-photo">
+    <img src="photo-web.jpg" alt="Portrait de Kokou Xolagna Gérome Abbe">
+  </div>
+
+</header>
+
+<!-- Sommaire des projets -->
+<nav class="sommaire" id="sommaire" aria-label="Sommaire des projets"></nav>
+
+<main>
+
+  <section class="bloc" id="competences">
+    <h2>Compétences</h2>
+    <div class="grille-competences" id="grille-competences"></div>
+  </section>
+
+  <section class="bloc" id="projets">
+    <h2>Projets</h2>
+    <div id="liste-projets"></div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <p id="pied-texte"></p>
+</footer>
+
+<!-- 1. le contenu, 2. le code qui l'affiche -->
+<script src="projets.js"></script>
+<script>
+/* =============================================================
+   Affichage. Ce fichier lit les donnees de projets.js et
+   construit la page. Tu n'as normalement pas a le modifier.
+   ============================================================= */
+
+/* Cree un element avec du texte dedans. */
+function elem(balise, classe, texte) {
+  const e = document.createElement(balise);
+  if (classe) e.className = classe;
+  if (texte) e.innerHTML = texte;
+  return e;
+}
+
+/* Remplit une ligne simple. Si le texte est vide, la ligne
+   disparait de la page. */
+function remplir(id, texte) {
+  const cible = document.getElementById(id);
+  if (!cible) return;
+  if (texte) {
+    cible.innerHTML = texte;
+  } else {
+    cible.remove();
+  }
+}
+
+/* Ajoute un ou plusieurs paragraphes dans un conteneur.
+   Le contenu peut etre :
+     - un texte simple            "mon texte"
+     - une liste de textes        ["premier", "deuxieme"]
+   Chaque element de la liste devient un paragraphe separe. */
+function ajouterParagraphes(conteneur, contenu) {
+  if (!conteneur || !contenu) return 0;
+  const blocs = Array.isArray(contenu) ? contenu : [contenu];
+  let comptes = 0;
+  blocs.forEach(function (texte) {
+    if (!texte) return;
+    conteneur.appendChild(elem("p", null, texte));
+    comptes++;
+  });
+  return comptes;
+}
+
+/* ---------- En-tete ---------- */
+remplir("nom", IDENTITE.nom);
+remplir("metier", IDENTITE.titre);
+remplir("specialites", IDENTITE.specialites);
+
+const zoneAccroche = document.getElementById("accroche");
+if (!ajouterParagraphes(zoneAccroche, IDENTITE.accroche)) zoneAccroche.remove();
+
+const zoneLiens = document.getElementById("liens-contact");
+IDENTITE.liens.forEach(function (lien) {
+  const a = elem("a", "lien-contact", lien.libelle);
+  a.href = lien.url;
+  if (lien.url.indexOf("http") === 0) {
+    a.target = "_blank";
+    a.rel = "noopener";
+  }
+  zoneLiens.appendChild(a);
+});
+
+/* ---------- Competences ---------- */
+const zoneComp = document.getElementById("grille-competences");
+COMPETENCES.forEach(function (bloc) {
+  const colonne = elem("div", "colonne-competence");
+  colonne.appendChild(elem("h3", null, bloc.intitule));
+  const ul = elem("ul");
+  bloc.elements.forEach(function (item) {
+    ul.appendChild(elem("li", null, item));
+  });
+  colonne.appendChild(ul);
+  zoneComp.appendChild(colonne);
+});
+
+/* ---------- Sommaire ---------- */
+const zoneSommaire = document.getElementById("sommaire");
+PROJETS.forEach(function (projet) {
+  const a = elem("a", null, projet.titre);
+  a.href = "#" + projet.id;
+  zoneSommaire.appendChild(a);
+});
+
+/* ---------- Projets ---------- */
+const zoneProjets = document.getElementById("liste-projets");
+
+PROJETS.forEach(function (projet) {
+  const article = elem("article", "projet");
+  article.id = projet.id;
+
+  article.appendChild(elem("h3", "titre-projet", projet.titre));
+  if (projet.cadre) article.appendChild(elem("p", "cadre", projet.cadre));
+
+  /* Resume : accepte aussi une liste de paragraphes */
+  if (projet.resume) {
+    const bloc = elem("div", "resume");
+    ajouterParagraphes(bloc, projet.resume);
+    article.appendChild(bloc);
+  }
+
+  /* Sections detaillees */
+  (projet.parties || []).forEach(function (partie) {
+    const section = elem("div", "partie");
+    section.appendChild(elem("h4", null, partie.titre));
+    if (!ajouterParagraphes(section, partie.texte)) return;
+    article.appendChild(section);
+  });
+
+  /* Etiquettes d'outils */
+  if (projet.outils && projet.outils.length) {
+    const ligne = elem("p", "outils");
+    projet.outils.forEach(function (outil) {
+      ligne.appendChild(elem("span", "etiquette", outil));
+    });
+    article.appendChild(ligne);
+  }
+
+  /* Mentions de niveau, de travail en groupe et de diffusion */
+  const mentions = elem("dl", "mentions");
+  function ajouterMention(intitule, valeur) {
+    if (!valeur) return;
+    mentions.appendChild(elem("dt", null, intitule));
+    mentions.appendChild(elem("dd", null, valeur));
+  }
+  ajouterMention("Niveau atteint", projet.niveau);
+  ajouterMention("Conditions de réalisation", projet.travail);
+  ajouterMention("Diffusion", projet.diffusion);
+  if (mentions.children.length) article.appendChild(mentions);
+
+  /* Liens */
+  if (projet.liens && projet.liens.length) {
+    const ligne = elem("p", "liens-projet");
+    projet.liens.forEach(function (lien) {
+      const a = elem("a", null, lien.libelle);
+      a.href = lien.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      ligne.appendChild(a);
+    });
+    article.appendChild(ligne);
+  }
+
+  zoneProjets.appendChild(article);
+});
+
+/* ---------- Pied de page ---------- */
+document.getElementById("pied-texte").textContent =
+  IDENTITE.nom + ", " + new Date().getFullYear() + ". Site construit à la main, code visible sur GitHub.";
+</script>
+
+</body>
+</html>
